@@ -1,0 +1,96 @@
+.timetable-note {
+    margin: 0 0 16px;
+}
+
+.timetable-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.timetable-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.timetable-scroll:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+}
+
+.timetable {
+    width: 100%;
+    min-width: 1170px;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.timetable th,
+.timetable td {
+    border: 1px solid var(--border);
+    padding: 9px 10px;
+    text-align: left;
+    vertical-align: middle;
+    font-size: 13px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.timetable thead th {
+    height: 40px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    background: #66717c;
+    color: #fff;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.timetable th:first-child,
+.timetable tbody th {
+    width: 64px;
+    text-align: center;
+}
+
+.timetable tbody th {
+    background: var(--surface2);
+    color: var(--text);
+    font-weight: 500;
+}
+
+.timetable td {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.timetable tbody tr:nth-child(even) td {
+    background: var(--surface2);
+}
+
+.timetable th:nth-child(8),
+.timetable td:nth-child(8) {
+    width: 30px;
+    padding-right: 4px;
+    padding-left: 4px;
+    text-align: center;
+}
+
+.timetable td span {
+    display: block;
+}
+
+.timetable-course {
+    font-weight: 500;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}

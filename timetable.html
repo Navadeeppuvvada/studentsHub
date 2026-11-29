@@ -10,6 +10,7 @@
     <title>Timetable | StudentHub</title>
 
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/timetable.css">
 
     <script src="js/app.js" defer></script>
     <script src="js/theme.js" defer></script>
@@ -64,78 +65,43 @@
                         <h1>Timetable</h1>
 
                         <p>
-                            A clear view of your classes, labs and study blocks.
+                            Your weekly class schedule, organized by period.
                         </p>
-                    </div>
-
-                    <div class="toolbar">
-                    <button class="btn btn-secondary" id="today-btn" type="button">
-                        Today
-                    </button>
-                    <button class="btn btn-primary" id="add-class" type="button" aria-expanded="false">
-                        + Add class
-                    </button>
                     </div>
                 </div>
 
-                <p class="notice" id="timetable-sample-note" role="note">
-                    Starter class times and rooms are examples, not your actual schedule. Remove them and add your own timetable entries.
+                <p class="notice timetable-note" role="note">
+                    This schedule reflects the timetable you shared. Friday and Sunday were not listed.
                 </p>
 
-                <div
-                    class="toolbar"
-                    id="day-tabs"
-                ></div>
-
-                <section class="card" id="class-editor" hidden>
-                    <form id="class-form" class="form-grid">
-                        <div class="form-field">
-                            <label for="class-day">Day</label>
-                            <select class="select" id="class-day" name="day" required>
-                                <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
-                                <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
-                            </select>
-                        </div>
-                        <div class="form-field">
-                            <label for="class-time">Start time</label>
-                            <input class="field" id="class-time" name="time" type="time" required>
-                        </div>
-                        <div class="form-field">
-                            <label for="class-subject">Subject or activity</label>
-                            <input class="field" id="class-subject" name="subject" maxlength="80" required>
-                        </div>
-                        <div class="form-field">
-                            <label for="class-location">Location (optional)</label>
-                            <input class="field" id="class-location" name="location" maxlength="100">
-                        </div>
-                        <div class="form-field full">
-                            <div class="toolbar">
-                                <button class="btn btn-primary" type="submit">Save class</button>
-                                <button class="btn btn-secondary" id="cancel-class" type="button">Cancel</button>
-                            </div>
-                        </div>
-                    </form>
-                </section>
-
-                <section class="card">
-                    <div class="card-header">
-                        <h2 id="day-title">Monday schedule</h2>
-
-                        <span class="pill">
-                            Weekly schedule
-                        </span>
+                <section class="card timetable-card" aria-label="Weekly timetable">
+                    <div class="timetable-scroll" tabindex="0" aria-label="Scrollable timetable">
+                        <table class="timetable">
+                            <caption class="sr-only">Weekly timetable by day and period</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Day</th>
+                                    <th scope="col">1</th>
+                                    <th scope="col">2</th>
+                                    <th scope="col">3</th>
+                                    <th scope="col">4</th>
+                                    <th scope="col">5</th>
+                                    <th scope="col">6</th>
+                                    <th scope="col">7</th>
+                                    <th scope="col">8</th>
+                                    <th scope="col">9</th>
+                                    <th scope="col">10</th>
+                                    <th scope="col">11</th>
+                                </tr>
+                            </thead>
+                            <tbody id="timetable-body"></tbody>
+                        </table>
                     </div>
-
-                    <div
-                        class="stack"
-                        id="class-list"
-                    ></div>
                 </section>
 
                 <p class="footer-note">
                     StudentHub · Your academic space ·
                     <span data-year></span>
-                    · Timetable entries are saved in this browser.
                 </p>
             </main>
         </div>
