@@ -17,7 +17,7 @@
     <script src="js/dashboard.js" defer></script>
 </head>
 
-<body>
+<body class="dashboard">
     <div class="app-shell">
         <aside class="sidebar" data-sidebar></aside>
 
@@ -25,15 +25,14 @@
 
   <header class="topbar">
 
-  <div class="topbar-actions">
-    <button
+  <button
     class="icon-button mobile-menu"
     data-mobile-menu
     type="button"
     aria-label="Open navigation"
-    aria-expanded="false">
-    ☰
-</button>
+    aria-expanded="false"></button>
+  <span class="topbar-title">Dashboard</span>
+  <div class="topbar-actions">
     <button
     class="btn btn-ghost"
     id="auth-button"
@@ -60,64 +59,31 @@
 </header>
 
             <main class="page-content">
-                <section class="hero">
-                    <div>
-                        <span class="eyebrow">
-                            YOUR SEMESTER, IN ONE PLACE
-                        </span>
-
-                        <h1>
-                            Make every study session
-                            <span class="gradient-text">count.</span>
-                        </h1>
-
-                        <p>
-                            Welcome back, <span id="welcome-name">student</span>. Keep track of classes,
-                            assignments and your next big academic goal—all
-                            from one calm workspace.
-                        </p>
-
-                        <div class="toolbar" style="margin-top:22px">
-                            <a class="btn btn-primary" href="study-planner.html">
-                                Plan my study ↗
-                            </a>
-
-                            <a class="btn btn-secondary" href="study-materials.html">
-                                Explore materials
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="hero-art">
-                        <div class="orb">🎓</div>
-
-                        <div class="float-card float-one">
-                            <strong>Your workspace</strong>
-                            <span>Everything in one place</span>
-                        </div>
-
-                        <div class="float-card float-two">
-                            <strong>Ready when you are</strong>
-                            <span>Start with one small step</span>
-                        </div>
+                <section class="day-banner">
+                    <div class="day-date"><span data-glyph="timetable"></span><span data-current-date></span></div>
+                    <h1>Welcome back, <span id="welcome-name">Student</span>!</h1>
+                    <p>Here’s your academic overview for today.</p>
+                    <div class="day-actions">
+                        <a href="study-planner.html"><span data-glyph="study-planner"></span>Plan my day</a>
+                        <a href="focus-room.html"><span data-glyph="play"></span>Focus Room</a>
                     </div>
                 </section>
 
                 <div class="stats-grid">
-                    <article class="stat-card">
+                    <a class="stat-card" href="subjects.html">
                         <div class="stat-top">
                             Active subjects
-                            <span class="stat-icon">▦</span>
+                            <span class="stat-icon" data-glyph="subjects"></span>
                         </div>
 
                         <div class="stat-value" id="dashboard-subject-count">—</div>
                         <div class="stat-note" id="dashboard-subject-note">Add your subjects to begin</div>
-                    </article>
+                    </a>
 
-                    <article class="stat-card">
+                    <a class="stat-card" href="attendance.html">
                         <div class="stat-top">
                             Attendance
-                            <span class="stat-icon">✓</span>
+                            <span class="stat-icon" data-glyph="attendance"></span>
                         </div>
 
                         <div class="stat-value" id="dashboard-attendance">—</div>
@@ -129,40 +95,40 @@
                         <div class="stat-note">
                             <span id="dashboard-attendance-note">Add attendance records to see your average</span>
                         </div>
-                    </article>
+                    </a>
 
-                    <article class="stat-card">
+                    <a class="stat-card" href="assignments.html">
                         <div class="stat-top">
                             Pending work
-                            <span class="stat-icon">▤</span>
+                            <span class="stat-icon" data-glyph="assignments"></span>
                         </div>
 
-                        <div class="stat-value" id="pending-total">02</div>
+                        <div class="stat-value" id="pending-total">0</div>
 
                         <div class="stat-note">
-                            Keep an eye on due dates
+                            Open assignments
                         </div>
-                    </article>
+                    </a>
 
-                    <article class="stat-card">
+                    <a class="stat-card" href="focus-room.html">
                         <div class="stat-top">
-                            Study streak
-                            <span class="stat-icon">✦</span>
+                            Focus time
+                            <span class="stat-icon" data-glyph="focus-room"></span>
                         </div>
 
                         <div class="stat-value" id="dashboard-focus-time">—</div>
 
                         <div class="stat-note">
-                            Focus minutes today
+                            Studied today
                         </div>
-                    </article>
+                    </a>
                 </div>
 
                 <div class="content-grid">
                     <section class="card">
                         <div class="card-header">
                             <h2>Today's timetable</h2>
-                            <a href="timetable.html">Full timetable →</a>
+                            <a href="timetable.html">View all →</a>
                         </div>
 
                         <div class="stack" id="upcoming-classes"></div>
@@ -193,36 +159,36 @@
 
                         <div class="stack">
                             <a class="list-row" href="study-planner.html">
-                                <span class="list-icon">◷</span>
+                                <span class="list-icon" data-glyph="study-planner"></span>
 
                                 <div class="list-main">
                                     <strong>Build a study plan</strong>
                                     <small>Turn goals into focused sessions</small>
                                 </div>
 
-                                <span>↗</span>
+                                <span data-glyph="arrow"></span>
                             </a>
 
                             <a class="list-row" href="study-materials.html">
-                                <span class="list-icon">▧</span>
+                                <span class="list-icon" data-glyph="study-materials"></span>
 
                                 <div class="list-main">
                                     <strong>Find study materials</strong>
                                     <small>Notes, references and useful links</small>
                                 </div>
 
-                                <span>↗</span>
+                                <span data-glyph="arrow"></span>
                             </a>
 
                             <a class="list-row" href="events-clubs.html">
-                                <span class="list-icon">✳</span>
+                                <span class="list-icon" data-glyph="events-clubs"></span>
 
                                 <div class="list-main">
                                     <strong>Explore campus life</strong>
                                     <small>Events, clubs and opportunities</small>
                                 </div>
 
-                                <span>↗</span>
+                                <span data-glyph="arrow"></span>
                             </a>
                         </div>
                     </section>

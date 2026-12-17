@@ -2338,3 +2338,142 @@ html[data-theme="light"] .auth-page .auth-top-link:hover {
 .footer-socials a:hover {
     color: var(--primary, #818cf8);
 }
+
+/* Shared workspace */
+:root {
+    --bg: #0c0e1b;
+    --surface: #151829;
+    --surface2: #1d2138;
+    --border: #292e46;
+    --muted: #b2b7d1;
+    --dim: #959dbb;
+    --primary2: #b4a5ff;
+    --radius: 16px;
+    --gutter: clamp(20px, 3vw, 48px);
+}
+html[data-theme=light] {
+    --primary2: #5944ca;
+    --dim: #62708a;
+}
+body {font-family: 'DM Sans', 'Segoe UI', sans-serif}
+.sidebar {gap: 12px; scrollbar-width: thin; scrollbar-color: var(--border) transparent}
+.sidebar .sidebar-brand {width: 100%}
+.sidebar .sidebar-brand::after {inset-inline: 0}
+.brand-mark svg {width: 27px; height: 27px}
+.sidebar .brand-name {font: 800 20px Manrope, 'Segoe UI', sans-serif; letter-spacing: -.7px}
+.nav-group {gap: 2px}
+.nav-label {margin: 6px 0 4px; padding: 8px 13px 4px}
+.nav-link {padding: 9px 12px; font-weight: 500; border-radius: 10px}
+.nav-link.active {background: linear-gradient(105deg,#604ed9,#7659ed); color:white; box-shadow:0 5px 18px #503de525}
+.nav-link.active .nav-dot {background: white}
+.nav-ico, [data-glyph] {display: inline-grid; place-items: center}
+.nav-ico svg {width: 18px; height: 18px}
+.topbar {padding-inline:var(--gutter); gap: 14px}
+.topbar-title {color:var(--text); font: 750 20px Manrope,'Segoe UI',sans-serif; letter-spacing:-.6px}
+.topbar .theme-toggle {
+    display:grid;
+    place-items:center;
+    width:38px;
+    height:38px;
+    color:var(--muted);
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+}
+.topbar .theme-toggle:hover {background:var(--surface2); color:var(--text)}
+.topbar-actions :is(#auth-button,[data-auth-button]) {
+    background:var(--soft);
+    color:var(--primary2);
+    padding:8px 15px;
+    min-height:38px;
+    border:1px solid transparent;
+}
+.topbar-actions :is(#auth-button,[data-auth-button]):hover {border-color:var(--primary2)}
+.page-content {padding: 26px var(--gutter) 40px}
+.card, .stat-card {box-shadow:0 5px 18px #080e2606}
+.card-header a:hover, .empty a:hover {text-decoration:underline}
+.empty a {color:var(--primary2); font-weight:600}
+.stat-note {font-size:12px}
+
+/* Daily overview */
+.day-banner {
+    background: #302c73 url('../assets/dusk.svg') right center / auto 100% no-repeat;
+    border-radius: 20px;
+    color: white;
+    padding: 32px clamp(24px,3vw,46px);
+    box-shadow: inset 0 0 0 1px #ffffff16;
+}
+.day-date, .day-actions, .day-actions a {display:flex; align-items:center; gap:10px}
+.day-date {font-size:13px; color:#dedaff; font-weight:600}
+.day-banner svg {width:17px; height:17px}
+.day-banner h1 {
+    margin: 14px 0 6px;
+    font:800 clamp(29px, 2.8vw, 46px)/1.2 Manrope,'Segoe UI',sans-serif;
+    letter-spacing:-.045em;
+    max-width:65%;
+    overflow-wrap:anywhere;
+}
+.day-banner p {margin:0; color:#e2dfff; font-size:15px}
+.day-actions {margin-top:24px; flex-wrap:wrap}
+.day-actions a {
+    padding:11px 17px;
+    font-weight:700;
+    font-size:13px;
+    border-radius:10px;
+    background:#ffffff12;
+    border:1px solid #ffffff55;
+    transition:background .2s, transform .2s;
+}
+.day-actions a:first-child {background:white; color:#372b87}
+.day-actions a:hover {transform:translateY(-2px); background:#5149a6}
+.day-actions a:first-child:hover {background:#eceaff}
+.dashboard .stat-card {--accent:#a792ff; position:relative; padding:20px}
+.dashboard .stat-card:nth-child(2) {--accent:#42d5ad}
+.dashboard .stat-card:nth-child(3) {--accent:#ffb46b}
+.dashboard .stat-card:nth-child(4) {--accent:#69b7ff}
+.dashboard .stat-top {font-size:13px; font-weight:600; padding-right:34px}
+.dashboard .stat-icon {
+    position:absolute;
+    top:17px;
+    right:17px;
+    background:color-mix(in srgb,var(--accent) 14%,transparent);
+    color:var(--accent);
+}
+[data-theme=light] .dashboard .stat-icon {color:color-mix(in srgb,var(--accent) 62%,#101239)}
+.dashboard .stat-value {margin:10px 0 5px; font-size:30px}
+.dashboard .stat-card .progress {position:absolute; bottom:0; inset-inline:20px; height:3px; background:none}
+.dashboard .stat-card .progress span {background:var(--accent)}
+.dashboard .card-header {border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:8px}
+.dashboard .card-header a {white-space:nowrap}
+.dashboard .empty {margin:0; padding:25px 8px}
+.dashboard .empty a {display:block; margin-top:7px}
+.dashboard .content-grid > :last-child {grid-column:1/-1}
+.dashboard .list-main {overflow-wrap:anywhere}
+.dashboard a.list-row:hover {color:var(--primary2)}
+.dashboard #upcoming-classes .list-icon {width:60px; font-size:13px}
+.dashboard .studenthub-footer {margin-top:0}
+@media (max-width: 1050px) {
+    .day-banner {background-image:linear-gradient(90deg,#302c73 5%,#302c7388 55%,transparent 80%),url('../assets/dusk.svg')}
+}
+@media (max-width: 700px) {
+    :root {--gutter:16px}
+    .topbar {height:64px}
+    .page-content {padding-top:18px}
+    .day-banner {
+        padding:23px 18px;
+        background-position:center, right bottom;
+        background-size:cover, auto 160px;
+        background-image:linear-gradient(#302c73 0%,#302c73 40%,transparent 85%),url('../assets/dusk.svg');
+    }
+    .day-banner h1 {max-width:none; font-size:26px}
+    .day-banner p {font-size:13px}
+    .day-actions {margin-top:65px; gap:8px}
+    .day-actions a {padding:10px; font-size:12px; gap:6px; background:#252254ed}
+    .dashboard .stats-grid {gap:10px; margin:14px 0}
+    .dashboard .stat-card {padding:14px}
+    .dashboard .stat-icon {position:static; width:30px; height:30px; border-radius:9px}
+    .dashboard .stat-icon svg {width:17px}
+    .dashboard .stat-top {flex-direction:column-reverse; align-items:start; gap:8px; padding:0}
+    .dashboard .stat-value {margin:3px 0; font-size:24px}
+    .dashboard .card-header h2 {font-size:15px}
+}

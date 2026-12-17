@@ -61,19 +61,19 @@ document.addEventListener("DOMContentLoaded", () => {
         console.warn("Could not read the current StudentHub session.", error);
     }
 
-    setText("welcome-name", session?.name || session?.displayName || "student");
-    setText("dashboard-subject-count", subjects.length ? String(subjects.length) : "—");
+    setText("welcome-name", session?.name || session?.displayName || "Student");
+    setText("dashboard-subject-count", String(subjects.length));
     setText(
         "dashboard-subject-note",
         !subjects.length
-            ? "Add your subjects to begin"
+            ? "Add a subject"
             : hasSampleSubjects
-                ? "Includes starter examples · replace with your subjects"
+                ? "Includes sample subjects"
                 : `${subjects.length} saved subject${subjects.length === 1 ? "" : "s"}`
     );
 
     const pendingAssignments = assignments.filter(item => !item.done);
-    setText("pending-total", assignments.length ? String(pendingAssignments.length).padStart(2, "0") : "—");
+    setText("pending-total", String(pendingAssignments.length));
 
     const totalAttendance = attendance.reduce((sum, item) => {
         const total = Number(item.total);
@@ -90,9 +90,9 @@ document.addEventListener("DOMContentLoaded", () => {
     setText(
         "dashboard-attendance-note",
         attendancePercent === null
-            ? "Add attendance records to see your average"
+            ? "Log your first class"
             : hasSampleAttendance
-                ? `${attended} of ${totalAttendance} sample classes · replace with your record`
+                ? `${attended} of ${totalAttendance} sample classes`
                 : `${attended} of ${totalAttendance} classes attended`
     );
     const attendanceProgress = document.getElementById("dashboard-attendance-progress");
